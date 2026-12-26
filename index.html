@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101114"><meta name="description" content="Private, offline-first strength training tracker">
+  <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>IRON LOG — Training tracker</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="IRON LOG home"><span class="brand-mark">IL</span><span><b>IRON LOG</b><small>TRAIN WITH INTENT</small></span></a>
+      <div class="top-actions"><span class="offline-pill"><i></i> LOCAL</span><button class="icon-btn" id="backupTop" aria-label="Backup and settings">⚙</button></div>
+    </header>
+    <main id="main">
+      <section id="homeView" class="view active">
+        <div class="hero"><div><p class="eyebrow">YOUR TRAINING SPACE</p><h1>Build strength.<br><em>Track progress.</em></h1><p class="muted">A simple log for showing up and getting stronger.</p></div><div class="hero-art" aria-hidden="true"><span>IRON</span><strong>LOG</strong><div class="hero-line"></div></div></div>
+        <div class="stats-grid" id="statsGrid"></div>
+        <div class="section-heading"><div><p class="eyebrow">YOUR PROGRAM</p><h2>Training split</h2></div><span class="tag">3 DAYS / WEEK</span></div>
+        <div id="dayCards" class="day-cards"></div>
+        <div class="bottom-note"><span class="pulse"></span> Your data is saved on this device.</div>
+      </section>
+
+      <section id="workoutView" class="view">
+        <button class="back-link" data-nav="home">← Dashboard</button>
+        <div class="workout-head"><div><p class="eyebrow" id="workoutKicker">DAY 1</p><h1 id="workoutTitle">Upper body</h1><p class="muted" id="workoutSub">Push, pull and shoulders.</p></div><div class="workout-count" id="workoutCount">0/6</div></div>
+        <div class="progress-track"><span id="dayProgress"></span></div>
+        <div id="exerciseList" class="exercise-list"></div>
+        <div class="finish-wrap"><button class="primary-btn wide" id="finishWorkout">Finish workout <span>→</span></button><p class="micro muted">You can finish a session even if you haven't completed every set.</p></div>
+      </section>
+
+      <section id="exerciseView" class="view">
+        <button class="back-link" id="backToWorkout">← Workout</button>
+        <div id="exerciseDetail"></div>
+      </section>
+
+      <section id="historyView" class="view">
+        <div class="section-heading"><div><p class="eyebrow">SHOWING UP ADDS UP</p><h1>History</h1></div><span class="tag" id="historyTotal">0 SESSIONS</span></div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+
+      <section id="progressView" class="view">
+        <div class="section-heading"><div><p class="eyebrow">THE LONG GAME</p><h1>Progress</h1></div></div>
+        <div class="panel chart-panel"><label for="chartExercise">Exercise</label><select id="chartExercise"></select><div id="chartSummary" class="chart-summary"></div><canvas id="progressChart" height="220" aria-label="Strength progress chart"></canvas><p class="micro muted">Best weight recorded per workout. Log the same exercise over time to build your chart.</p></div>
+        <div class="section-heading compact"><div><p class="eyebrow">PERSONAL RECORDS</p><h2>Top lifts</h2></div></div><div id="recordsList" class="records-list"></div>
+      </section>
+
+      <section id="settingsView" class="view">
+        <button class="back-link" data-nav="home">← Dashboard</button>
+        <p class="eyebrow">YOUR DATA, YOUR DEVICE</p><h1>Settings & backup</h1>
+        <div class="panel"><h3>Export a backup</h3><p class="muted">Download your workouts, set logs and notes as a JSON file. Keep a copy somewhere safe.</p><button class="primary-btn wide" id="exportBtn">Download backup ↓</button></div>
+        <div class="panel"><h3>Restore a backup</h3><p class="muted">Import a previous IRON LOG backup. This replaces the data currently stored in this browser.</p><label class="file-btn">Choose backup file<input type="file" id="importFile" accept="application/json,.json" hidden></label></div>
+        <div class="panel danger-panel"><h3>Clear local data</h3><p class="muted">This permanently deletes the training data saved in this browser. Export a backup first.</p><button class="secondary-btn danger-btn" id="clearData">Delete all local data</button></div>
+        <p class="micro muted">IRON LOG stores data in this browser using local storage. It is not synced to another device. Private browsing, clearing site data or changing phones can remove it.</p>
+      </section>
+    </main>
+    <nav class="tabbar" aria-label="Main navigation"><button class="tab active" data-tab="home"><span>⌂</span>Home</button><button class="tab" data-tab="history"><span>▤</span>History</button><button class="tab" data-tab="progress"><span>↗</span>Progress</button></nav>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script src="app.js"></script>
+</body></html>
