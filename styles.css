@@ -7,3 +7,21 @@
 .set-row-actions b{color:var(--lime)}
 .delete-set-btn{width:28px;height:28px;border:1px solid #58302f;border-radius:8px;background:#241718;color:#ff817d;font-size:19px;line-height:1;display:grid;place-items:center}
 .delete-set-btn:active{transform:scale(.94)}
+
+/* Monthly consistency and gentle local backup reminder */
+.monthly-overview{margin:-17px 0 28px}
+.monthly-card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px}
+.monthly-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.monthly-top h3{font-size:25px;letter-spacing:-1px;margin:0}
+.monthly-top h3 span{font-size:13px;color:var(--muted);font-weight:600;letter-spacing:0}
+.monthly-badge{color:var(--lime);font-size:12px;font-weight:850;background:#252d1b;border:1px solid #3b4b22;border-radius:99px;padding:7px 10px}
+.monthly-track{height:6px;border-radius:99px;background:#30343b;overflow:hidden;margin:13px 0 8px}
+.monthly-track span{height:100%;display:block;background:var(--lime);border-radius:99px}
+.backup-reminder{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#242b1b;border:1px solid #46572c;border-radius:16px;padding:14px;margin:-12px 0 27px}
+.backup-reminder[hidden]{display:none}
+.backup-reminder strong{font-size:13px}
+.backup-reminder p{font-size:11px;color:#b5bea5;line-height:1.45;margin:5px 0 0}
+.backup-reminder-actions{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.backup-reminder .primary-btn{padding:10px 12px;font-size:11px;white-space:nowrap}
+.reminder-dismiss{width:30px;height:30px;border:1px solid #52613d;border-radius:9px;background:transparent;color:var(--text);font-size:19px}
+@media(max-width:420px){.backup-reminder{align-items:flex-start;flex-direction:column}.backup-reminder-actions{width:100%}.backup-reminder-actions .primary-btn{flex:1}}
